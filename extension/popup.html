@@ -11,12 +11,16 @@
   <header class="masthead">
     <img src="icons/48.png" width="42" height="42" alt="">
     <div><h1>网页摘录</h1><p class="wordmark" lang="en">CLIPSHELF</p></div>
+    <button id="open-library" class="quiet" type="button">打开资料库 ↗</button>
   </header>
   <main>
     <section class="capture" aria-label="新建摘录">
       <h2>当前网页</h2>
       <p id="selection-preview">正在读取选区…</p>
-      <button id="capture" class="primary" type="button" disabled>保存摘录</button>
+      <div class="capture-actions">
+        <button id="capture" class="primary" type="button" disabled>保存摘录</button>
+        <button id="bookmark" class="quiet" type="button" disabled>保存链接</button>
+      </div>
     </section>
     <p id="status" role="status" aria-live="polite"></p>
     <section class="library" aria-labelledby="library-title">

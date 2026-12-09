@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "网页摘录 · ClipShelf",
-  "version": "1.0.0",
-  "description": "把网页选中的文字和出处存到本机，随时搜索或导出 Markdown。",
+  "version": "1.1.0",
+  "description": "保存网页选区和链接，用标签、星标和备注整理，支持 Markdown 导出与 JSON 备份。",
   "permissions": ["activeTab", "scripting", "storage"],
+  "options_ui": { "page": "library.html", "open_in_tab": true },
   "action": {
     "default_title": "网页摘录",
     "default_popup": "popup.html",

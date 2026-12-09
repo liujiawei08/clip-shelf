@@ -14,6 +14,9 @@ h1, h2, p { margin: 0; }
 h1 { font-size: 21px; font-weight: 680; }
 h2 { font-size: 14px; font-weight: 650; }
 .masthead { display: flex; align-items: center; gap: 12px; padding: 17px 18px 15px; border-bottom: 1px solid var(--line); }
+#open-library { margin-left: auto; }
+.capture-actions { display: flex; gap: 8px; }
+.capture-actions .quiet { border-color: var(--line); padding-inline: 9px; }
 .wordmark { color: var(--mint); font: 10px Consolas, monospace; letter-spacing: .19em; margin-top: 4px; }
 main { padding: 15px 18px 16px; }
 .capture { background: linear-gradient(125deg, #223733, #202c2b); border: 1px solid var(--line); border-radius: 12px; padding: 13px; }

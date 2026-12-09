@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资料库 · 网页摘录</title>
+  <link rel="stylesheet" href="library.css">
+  <script type="module" src="library.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap header-content">
+      <div class="brand"><img src="icons/48.png" width="38" height="38" alt=""><span>网页摘录</span></div>
+      <div class="backup-actions">
+        <button id="backup" type="button">备份 JSON</button>
+        <button id="restore" type="button">导入备份</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>资料库</h1>
+    <div class="filters">
+      <label class="search-field"><span>搜索</span><input id="query" type="search" placeholder="正文、备注、标签、标题或网址"></label>
+      <label><span>标签</span><select id="tag"><option value="">全部标签</option></select></label>
+      <label><span>排序</span><select id="sort"><option value="recent">最新保存</option><option value="oldest">最早保存</option></select></label>
+      <label class="checkbox"><input id="pinned" type="checkbox">只看星标</label>
+    </div>
+    <div class="results-header">
+      <p id="result-count"></p>
+      <button id="markdown" type="button" class="accent" disabled>导出当前结果</button>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="empty" class="empty" hidden></p>
+    <ul id="results" aria-label="摘录列表"></ul>
+  </main>
+  <template id="result-template">
+    <li class="result">
+      <div class="item-header">
+        <div>
+          <h2><a class="source" target="_blank" rel="noopener noreferrer"></a></h2>
+          <p class="meta"><span class="host"></span><time></time></p>
+        </div>
+        <button class="star" type="button" aria-label="星标" aria-pressed="false"></button>
+      </div>
+      <p class="snippet"></p>
+      <details class="full"><summary>查看全文</summary><p class="full-text"></p></details>
+      <p class="note" hidden></p>
+      <div class="item-footer">
+        <div class="tags"></div>
+        <div class="item-actions">
+          <button class="copy" type="button">复制</button>
+          <button class="edit" type="button">编辑</button>
+          <button class="delete" type="button">删除</button>
+        </div>
+      </div>
+    </li>
+  </template>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <h2 id="editor-title">编辑摘录</h2>
+      <label>标题<input id="edit-title" required maxlength="500"></label>
+      <label>标签<input id="edit-tags" placeholder="例：线性代数，待引用" maxlength="620"><small>用逗号分隔，最多 12 个标签。</small></label>
+      <label>备注<textarea id="edit-note" rows="5" maxlength="4000" placeholder="这段资料有什么用？"></textarea></label>
+      <p id="edit-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="cancel-edit" type="button">取消</button>
+        <button id="save-edit" type="submit" class="accent">保存修改</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
