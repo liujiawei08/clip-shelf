@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>网页摘录</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <img src="icons/48.png" width="42" height="42" alt="">
+    <div><h1>网页摘录</h1><p class="wordmark" lang="en">CLIPSHELF</p></div>
+  </header>
+  <main>
+    <section class="capture" aria-label="新建摘录">
+      <h2>当前网页</h2>
+      <p id="selection-preview">正在读取选区…</p>
+      <button id="capture" class="primary" type="button" disabled>保存摘录</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <h2 id="library-title">收藏 <span id="count"></span></h2>
+        <button id="export" class="quiet" type="button" disabled>导出 Markdown</button>
+      </div>
+      <label for="search" class="sr-only">搜索摘录</label>
+      <input id="search" type="search" placeholder="搜索摘录、标题或网址">
+      <p id="empty" hidden></p>
+      <ul id="clips" aria-label="摘录列表"></ul>
+    </section>
+  </main>
+  <template id="clip-template">
+    <li class="clip">
+      <div class="clip-head">
+        <a class="source" target="_blank" rel="noopener noreferrer"></a>
+        <time></time>
+      </div>
+      <details><summary>展开摘录</summary><p class="excerpt"></p></details>
+      <p class="teaser" aria-hidden="true"></p>
+      <div class="clip-actions">
+        <button class="quiet copy" type="button">复制文字</button>
+        <button class="quiet delete" type="button">删除</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
